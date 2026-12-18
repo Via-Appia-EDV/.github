@@ -1,0 +1,35 @@
+name: Neues Skript oder Erweiterung
+description: Vorschlag für ein neues Skript oder eine neue Funktion
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Was soll erreicht werden?
+      description: Das Problem, nicht die Lösung.
+    validations:
+      required: true
+
+  - type: input
+    id: product
+    attributes:
+      label: Betroffenes Produkt
+      placeholder: Veeam / Intune / ServerEye
+    validations:
+      required: true
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: Vorgeschlagene Lösung
+      description: Skriptname, Parameter, Ein-/Ausgabe – soweit schon klar
+    validations:
+      required: false
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativen / Workaround
+    validations:
+      required: false
