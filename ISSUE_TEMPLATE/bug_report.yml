@@ -1,29 +1,67 @@
 name: Fehler melden
 description: Ein Skript verhält sich nicht wie erwartet
+title: "[Bug] "
 labels: ["bug"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Bitte keine Zugangsdaten, Tenant-IDs oder Kundennamen einfügen.
+
   - type: input
     id: script
     attributes:
       label: Skript
+      description: Name des Skripts bzw. des Ordners
       placeholder: Get-VeeamJobReport
     validations:
       required: true
+
   - type: input
     id: psversion
     attributes:
       label: PowerShell-Version
+      description: Ausgabe von `$PSVersionTable.PSVersion`
       placeholder: "7.4.6"
     validations:
       required: true
-  - type: textarea
-    id: what
+
+  - type: input
+    id: productversion
     attributes:
-      label: Was passiert, was erwartest du?
+      label: Produktversion
+      description: Version des angesprochenen Systems (Veeam, Intune, ServerEye …)
+      placeholder: "Veeam B&R 12.3"
+    validations:
+      required: false
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Erwartetes Verhalten
     validations:
       required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Tatsächliches Verhalten
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Aufruf zum Reproduzieren
+      description: Der vollständige Befehl, mit dem der Fehler auftritt
+      render: powershell
+    validations:
+      required: true
+
   - type: textarea
     id: error
     attributes:
       label: Fehlermeldung
       render: shell
+    validations:
+      required: false
