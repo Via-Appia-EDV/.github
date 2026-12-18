@@ -1,0 +1,6 @@
+{
+  "name": "PowerShell Analyze",
+  "description": "PSScriptAnalyzer über alle Skripte im Repo",
+  "iconName": "powershell",
+  "categories": ["PowerShell", "Continuous integration"]
+}
