@@ -10,6 +10,6 @@ on:
 
 jobs:
   analyze:
-    uses: DEINE-ORG/.github/.github/workflows/ps-analyze.yml@main
+    uses: Via-Appia-EDV/.github/.github/workflows/ps-analyze.yml@main
     with:
       paths: scripts
