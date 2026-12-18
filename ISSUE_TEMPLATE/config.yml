@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Sicherheitsproblem
-    url: https://github.com/<org>/.github/security/policy
-    about: Bitte nicht als öffentliches Issue melden.
+  - name: Sicherheitsproblem melden
+    url: https://github.com/DEINE-ORG/.github/security/policy
+    about: Bitte nicht als öffentliches Issue – siehe SECURITY.md.
+  - name: Frage zur Nutzung
+    url: https://github.com/DEINE-ORG/.github/blob/main/SUPPORT.md
+    about: Kurze Rückfragen, bevor ein Issue aufgemacht wird.
