@@ -1,0 +1,71 @@
+name: PowerShell Analyze
+
+on:
+  workflow_call:
+    inputs:
+      paths:
+        description: Zu prüfende Pfade (Leerzeichen-getrennt)
+        type: string
+        required: false
+        default: 'scripts'
+      settings-url:
+        description: URL der PSScriptAnalyzerSettings.psd1
+        type: string
+        required: false
+        default: 'https://raw.githubusercontent.com/DEINE-ORG/.github/main/PSScriptAnalyzerSettings.psd1'
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    name: PSScriptAnalyzer
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+
+      - name: Einstellungen laden
+        shell: pwsh
+        run: |
+          $settings = Join-Path $env:RUNNER_TEMP 'PSScriptAnalyzerSettings.psd1'
+          Invoke-WebRequest -Uri '${{ inputs.settings-url }}' -OutFile $settings
+          "PSA_SETTINGS=$settings" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+      - name: PSScriptAnalyzer installieren
+        shell: pwsh
+        run: |
+          Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
+          Install-Module PSScriptAnalyzer -Scope CurrentUser -Force -ErrorAction Stop
+
+      - name: Analysieren
+        shell: pwsh
+        run: |
+          $paths = '${{ inputs.paths }}' -split '\s+' | Where-Object { $_ }
+          $results = @()
+          foreach ($p in $paths) {
+              if (-not (Test-Path $p)) {
+                  Write-Host "::warning::Pfad '$p' existiert nicht - übersprungen"
+                  continue
+              }
+              $results += Invoke-ScriptAnalyzer -Path $p -Recurse -Settings $env:PSA_SETTINGS
+          }
+
+          if ($results.Count -eq 0) {
+              Write-Host "Keine Befunde."
+              exit 0
+          }
+
+          $results |
+              Select-Object ScriptName, Line, Severity, RuleName, Message |
+              Format-Table -AutoSize |
+              Out-String -Width 250 |
+              Write-Host
+
+          foreach ($r in $results) {
+              $file = $r.ScriptName -replace '\\', '/'
+              Write-Host "::error file=$file,line=$($r.Line)::$($r.RuleName): $($r.Message)"
+          }
+
+          Write-Host "`n$($results.Count) Befund(e)."
+          exit 1
