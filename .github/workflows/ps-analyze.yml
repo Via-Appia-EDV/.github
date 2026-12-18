@@ -4,6 +4,7 @@ on:
   workflow_call:
     inputs:
       paths:
+        description: Zu prüfende Pfade (Leerzeichen-getrennt)
         type: string
         required: false
         default: 'scripts'
@@ -13,6 +14,7 @@ on:
         required: false
         default: 'Error,Warning'
       settings-url:
+        description: URL der PSScriptAnalyzerSettings.psd1
         type: string
         required: false
         default: 'https://raw.githubusercontent.com/DEINE-ORG/.github/main/PSScriptAnalyzerSettings.psd1'
@@ -45,13 +47,25 @@ jobs:
         shell: pwsh
         run: |
           $paths = '${{ inputs.paths }}' -split '\s+' | Where-Object { $_ }
+          $severity = @('${{ inputs.severity }}' -split ',' |
+              ForEach-Object { $_.Trim() } |
+              Where-Object { $_ })
+
           $results = @()
           foreach ($p in $paths) {
               if (-not (Test-Path $p)) {
                   Write-Host "::warning::Pfad '$p' existiert nicht - übersprungen"
                   continue
               }
-              $results += Invoke-ScriptAnalyzer -Path $p -Recurse -Settings $env:PSA_SETTINGS
+
+              $params = @{
+                  Path     = $p
+                  Recurse  = $true
+                  Settings = $env:PSA_SETTINGS
+              }
+              if ($severity.Count -gt 0) { $params['Severity'] = $severity }
+
+              $results += Invoke-ScriptAnalyzer @params
           }
 
           if ($results.Count -eq 0) {
