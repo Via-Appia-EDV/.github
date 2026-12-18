@@ -4,12 +4,15 @@ on:
   workflow_call:
     inputs:
       paths:
-        description: Zu prüfende Pfade (Leerzeichen-getrennt)
         type: string
         required: false
         default: 'scripts'
+      severity:
+        description: Kommaseparierte Schweregrade, die den Build brechen
+        type: string
+        required: false
+        default: 'Error,Warning'
       settings-url:
-        description: URL der PSScriptAnalyzerSettings.psd1
         type: string
         required: false
         default: 'https://raw.githubusercontent.com/DEINE-ORG/.github/main/PSScriptAnalyzerSettings.psd1'
