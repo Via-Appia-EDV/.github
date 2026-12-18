@@ -1,0 +1,29 @@
+name: Fehler melden
+description: Ein Skript verhält sich nicht wie erwartet
+labels: ["bug"]
+body:
+  - type: input
+    id: script
+    attributes:
+      label: Skript
+      placeholder: Get-VeeamJobReport
+    validations:
+      required: true
+  - type: input
+    id: psversion
+    attributes:
+      label: PowerShell-Version
+      placeholder: "7.4.6"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: Was passiert, was erwartest du?
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Fehlermeldung
+      render: shell
